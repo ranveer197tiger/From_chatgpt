@@ -18,3 +18,6 @@ This repository is separate from the existing `alive_client` repository. It cont
 
 ## License
 All rights reserved unless a license is added by the project owner.
+
+
+Build workflow: GitHub Actions runs on every push and uploads the compiled JAR as the `alive-client` artifact when the build succeeds.
