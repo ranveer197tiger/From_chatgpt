@@ -1,5 +1,8 @@
 package com.alivemc.client.module;
 
+import com.alivemc.client.config.ClientConfig;
+import net.minecraft.client.MinecraftClient;
+
 import java.util.Objects;
 
 public abstract class Module {
@@ -21,10 +24,16 @@ public abstract class Module {
         this.enabled = enabled;
         if (enabled) onEnable();
         else onDisable();
+        ClientConfig.save();
     }
 
     public final void toggle() { setEnabled(!enabled); }
 
+    public final void tick(MinecraftClient client) {
+        if (enabled) onTick(client);
+    }
+
     protected void onEnable() {}
     protected void onDisable() {}
+    protected void onTick(MinecraftClient client) {}
 }
