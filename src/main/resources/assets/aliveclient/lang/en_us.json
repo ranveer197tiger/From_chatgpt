@@ -2,5 +2,7 @@
   "key.category.aliveclient.main": "Alive Client",
   "key.category.aliveclient.modules": "Alive Client Modules",
   "key.aliveclient.clickgui": "Open ClickGUI",
-  "key.aliveclient.module.sprint": "Toggle Sprint"
+  "key.aliveclient.module.sprint": "Toggle Sprint",
+  "key.aliveclient.module.info_hud": "Toggle Info HUD",
+  "key.aliveclient.module.reduced_particles": "Toggle Reduced Particles"
 }

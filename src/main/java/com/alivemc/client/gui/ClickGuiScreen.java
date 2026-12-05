@@ -8,7 +8,7 @@ import com.alivemc.client.module.ModuleRegistry;
 import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.util.InputUtil;
+import net.minecraft.client.input.KeyInput;
 import net.minecraft.text.Text;
 import org.lwjgl.glfw.GLFW;
 
@@ -123,12 +123,12 @@ public final class ClickGuiScreen extends Screen {
     }
 
     @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+    public boolean keyPressed(KeyInput input) {
         if (ModuleKeybinds.isListening()) {
-            ModuleKeybinds.finishListening(keyCode == GLFW.GLFW_KEY_ESCAPE ? -1 : keyCode);
+            ModuleKeybinds.finishListening(input.key() == GLFW.GLFW_KEY_ESCAPE ? -1 : input.key());
             return true;
         }
-        return super.keyPressed(keyCode, scanCode, modifiers);
+        return super.keyPressed(input);
     }
 
     @Override

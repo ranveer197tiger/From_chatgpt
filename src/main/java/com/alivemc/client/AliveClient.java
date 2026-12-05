@@ -4,6 +4,7 @@ import com.alivemc.client.config.ClientConfig;
 import com.alivemc.client.gui.ClickGuiScreen;
 import com.alivemc.client.keybind.ModuleKeybinds;
 import com.alivemc.client.module.ModuleRegistry;
+import com.alivemc.client.module.impl.render.InfoHud;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
@@ -24,6 +25,7 @@ public final class AliveClient implements ClientModInitializer {
         ModuleRegistry.registerDefaults();
         ClientConfig.load();
         ModuleKeybinds.register();
+        InfoHud.registerHud();
 
         KeyBinding.Category category = KeyBinding.Category.create(Identifier.of(MOD_ID, "main"));
         openGuiKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
