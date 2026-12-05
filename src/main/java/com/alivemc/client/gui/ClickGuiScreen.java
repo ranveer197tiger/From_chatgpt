@@ -3,9 +3,11 @@ package com.alivemc.client.gui;
 import com.alivemc.client.module.Module;
 import com.alivemc.client.module.ModuleCategory;
 import com.alivemc.client.module.ModuleRegistry;
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
+import org.lwjgl.glfw.GLFW;
 
 import java.util.List;
 
@@ -67,9 +69,13 @@ public final class ClickGuiScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button != 0) return super.mouseClicked(mouseX, mouseY, button);
+    public boolean mouseClicked(Click click, boolean doubled) {
+        if (click.button() != GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+            return super.mouseClicked(click, doubled);
+        }
 
+        double mouseX = click.x();
+        double mouseY = click.y();
         int panelWidth = Math.min(560, width - 32);
         int left = (width - panelWidth) / 2;
         int tabWidth = panelWidth / ModuleCategory.values().length;
@@ -91,7 +97,7 @@ public final class ClickGuiScreen extends Screen {
                 return true;
             }
         }
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(click, doubled);
     }
 
     @Override
