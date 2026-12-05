@@ -1,5 +1,6 @@
 package com.alivemc.client;
 
+import com.alivemc.client.module.ModuleRegistry;
 import net.fabricmc.api.ClientModInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -10,6 +11,7 @@ public final class AliveClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        LOGGER.info("Alive Client initialized.");
+        ModuleRegistry.registerDefaults();
+        LOGGER.info("Alive Client initialized with {} modules.", ModuleRegistry.getModules().size());
     }
 }
