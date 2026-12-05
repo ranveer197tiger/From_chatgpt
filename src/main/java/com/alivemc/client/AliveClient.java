@@ -1,6 +1,8 @@
 package com.alivemc.client;
 
+import com.alivemc.client.config.ClientConfig;
 import com.alivemc.client.gui.ClickGuiScreen;
+import com.alivemc.client.keybind.ModuleKeybinds;
 import com.alivemc.client.module.ModuleRegistry;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -20,6 +22,8 @@ public final class AliveClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ModuleRegistry.registerDefaults();
+        ClientConfig.load();
+        ModuleKeybinds.register();
 
         KeyBinding.Category category = KeyBinding.Category.create(Identifier.of(MOD_ID, "main"));
         openGuiKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
@@ -30,6 +34,8 @@ public final class AliveClient implements ClientModInitializer {
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            ModuleKeybinds.tick();
+            ModuleRegistry.getModules().forEach(module -> module.tick(client));
             while (openGuiKey.wasPressed()) {
                 if (client.currentScreen instanceof ClickGuiScreen) {
                     client.setScreen(null);
@@ -39,6 +45,6 @@ public final class AliveClient implements ClientModInitializer {
             }
         });
 
-        LOGGER.info("Alive Client initialized with {} modules.", ModuleRegistry.getModules().size());
+        LOGGER.info("Alive Client initialized with {} implemented modules.", ModuleRegistry.getModules().size());
     }
 }
