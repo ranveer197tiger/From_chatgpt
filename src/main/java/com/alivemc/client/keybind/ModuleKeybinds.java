@@ -6,6 +6,7 @@ import com.alivemc.client.module.ModuleRegistry;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
+import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 
@@ -17,6 +18,7 @@ public final class ModuleKeybinds {
     private static final Map<Module, KeyBinding> BINDINGS = new LinkedHashMap<>();
     private static final KeyBinding.Category CATEGORY =
             KeyBinding.Category.create(Identifier.of("aliveclient", "modules"));
+    private static Module waitingFor;
 
     private ModuleKeybinds() {}
 
@@ -30,9 +32,7 @@ public final class ModuleKeybinds {
                     CATEGORY
             ));
             int savedCode = ClientConfig.getKeyCode(module.getName());
-            if (savedCode >= 0) {
-                binding.setBoundKey(InputUtil.Type.KEYSYM.createFromCode(savedCode));
-            }
+            if (savedCode >= 0) binding.setBoundKey(InputUtil.Type.KEYSYM.createFromCode(savedCode));
             BINDINGS.put(module, binding);
         }
     }
@@ -46,15 +46,22 @@ public final class ModuleKeybinds {
         }
     }
 
-    public static KeyBinding get(Module module) {
-        return BINDINGS.get(module);
+    public static KeyBinding get(Module module) { return BINDINGS.get(module); }
+    public static void beginListening(Module module) { waitingFor = module; }
+    public static boolean isListening() { return waitingFor != null; }
+    public static Module getWaitingFor() { return waitingFor; }
+
+    public static void finishListening(int keyCode) {
+        if (waitingFor == null) return;
+        Module target = waitingFor;
+        waitingFor = null;
+        setKey(target, keyCode);
     }
 
     public static void setKey(Module module, int keyCode) {
         KeyBinding binding = BINDINGS.get(module);
         if (binding == null) return;
-        binding.setBoundKey(keyCode < 0
-                ? InputUtil.UNKNOWN_KEY
+        binding.setBoundKey(keyCode < 0 ? InputUtil.UNKNOWN_KEY
                 : InputUtil.Type.KEYSYM.createFromCode(keyCode));
         ClientConfig.setKeyCode(module.getName(), keyCode);
     }
@@ -62,6 +69,6 @@ public final class ModuleKeybinds {
     public static String getKeyLabel(Module module) {
         KeyBinding binding = BINDINGS.get(module);
         return binding == null ? "UNBOUND"
-                : net.minecraft.text.Text.translatable(binding.getBoundKeyTranslationKey()).getString();
+                : Text.translatable(binding.getBoundKeyTranslationKey()).getString();
     }
 }
