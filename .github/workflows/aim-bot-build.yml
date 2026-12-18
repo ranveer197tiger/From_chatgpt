@@ -1,0 +1,29 @@
+name: Build aim-bot
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'aim-bot/**'
+      - '.github/workflows/aim-bot-build.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14'
+      - name: Build Fabric mod
+        run: gradle -p aim-bot build --no-daemon
+      - name: Upload mod jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: aim-bot-fabric-1.21.11
+          path: aim-bot/build/libs/aim-bot-*.jar
+          if-no-files-found: error
