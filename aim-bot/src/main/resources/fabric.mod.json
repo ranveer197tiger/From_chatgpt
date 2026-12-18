@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "aim_bot",
+  "version": "${version}",
+  "name": "aim-bot",
+  "description": "Client-side player head aim assist with configurable range.",
+  "environment": "client",
+  "entrypoints": { "client": ["com.aimbot.AimBotClient"] },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
