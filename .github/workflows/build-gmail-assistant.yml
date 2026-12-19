@@ -1,0 +1,35 @@
+name: Build Gmail Assistant APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "GmailAssistantAndroid/**"
+      - ".github/workflows/build-gmail-assistant.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Build debug APK
+        run: gradle -p GmailAssistantAndroid :app:assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GmailAssistant-debug-apk
+          path: GmailAssistantAndroid/app/build/outputs/apk/debug/app-debug.apk
