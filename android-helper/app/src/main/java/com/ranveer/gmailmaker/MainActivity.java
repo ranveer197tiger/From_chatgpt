@@ -17,12 +17,15 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 import java.security.SecureRandom;
+import java.util.HashSet;
+import java.util.Set;
 
 public class MainActivity extends Activity {
     private final SecureRandom random = new SecureRandom();
     private EditText firstName, lastName;
     private TextView usernameValue, passwordValue;
     private String username = "", password = "";
+    private final Set<String> usedUsernames = new HashSet<>();
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -55,6 +58,9 @@ public class MainActivity extends Activity {
         root.addView(text("Suggested Gmail username", 14, 0xFF5C667A, true));
         usernameValue = valueBox("Tap generate to create a suggestion");
         root.addView(usernameValue);
+        Button anotherUsername = button("Try another username");
+        root.addView(anotherUsername);
+        anotherUsername.setOnClickListener(v -> generateAnotherUsername());
         Button copyUsername = button("Copy username");
         root.addView(copyUsername);
         copyUsername.setOnClickListener(v -> copy(username, "Username"));
@@ -89,10 +95,29 @@ public class MainActivity extends Activity {
         String last = lastName.getText().toString().trim().toLowerCase().replaceAll("[^a-z0-9]", "");
         if (first.isEmpty()) first = "user";
         if (last.isEmpty()) last = "account";
-        username = first + "." + last + (100 + random.nextInt(9900));
+        username = makeUniqueUsername(first, last);
         password = makePassword(18);
         usernameValue.setText(username + "@gmail.com\n(Check availability on Google's page)");
         passwordValue.setText(password);
+    }
+
+    private void generateAnotherUsername() {
+        String first = firstName.getText().toString().trim().toLowerCase().replaceAll("[^a-z0-9]", "");
+        String last = lastName.getText().toString().trim().toLowerCase().replaceAll("[^a-z0-9]", "");
+        if (first.isEmpty()) first = "user";
+        if (last.isEmpty()) last = "account";
+        username = makeUniqueUsername(first, last);
+        usernameValue.setText(username + "@gmail.com\\n(Check availability on Google's page)");
+    }
+
+    private String makeUniqueUsername(String first, String last) {
+        String candidate;
+        do {
+            int suffix = 100 + random.nextInt(9900);
+            candidate = first + "." + last + suffix;
+        } while (usedUsernames.contains(candidate));
+        usedUsernames.add(candidate);
+        return candidate;
     }
 
     private String makePassword(int length) {
